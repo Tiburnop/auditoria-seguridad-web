@@ -1,0 +1,20 @@
+{
+  "target": "127.0.0.1",
+  "generated_at": "2026-09-17T11:37:52.483276+00:00",
+  "nmap": {
+    "raw_output": "Starting Nmap 7.991 ( https://nmap.org ) at 2026-09-17 13:37 +0200\nNmap scan report for localhost (127.0.0.1)\nHost is up (0.00s latency).\n\nPORT     STATE SERVICE VERSION\n3000/tcp open  ppp?\n\nService detection performed. Please report any incorrect results at https://nmap.org/submit/ .\nNmap done: 1 IP address (1 host up) scanned in 11.28 seconds\n",
+    "errors": ""
+  },
+  "security_headers": {
+    "status_code": 200,
+    "server": "desconocido",
+    "headers_checked": {
+      "Content-Security-Policy": "AUSENTE",
+      "Strict-Transport-Security": "AUSENTE",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "AUSENTE",
+      "Permissions-Policy": "AUSENTE"
+    }
+  }
+}
