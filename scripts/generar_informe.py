@@ -213,6 +213,7 @@ def main():
     with open(args.input, "r", encoding="utf-8") as f:
         data = json.load(f)
 
+    os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)  # crea la carpeta de salida si no existe
     generar_pdf(data, args.output, args.cliente, args.screenshot)
     print(f"[+] Informe generado en {args.output}")
 

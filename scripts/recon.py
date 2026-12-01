@@ -14,6 +14,7 @@ Requisitos:
 """
 
 import argparse
+import os
 import ipaddress
 import json
 import re
@@ -931,6 +932,8 @@ def main():
     dominio = args.domain or (args.target if not es_direccion_ip(args.target) else None)
 
     nmap_data = run_nmap(args.target, args.port_range)
+    if nmap_data.get("error"):
+        print(f"[!] AVISO: {nmap_data['error']} El informe NO incluirá el análisis de puertos.")
     headers_data, response = check_security_headers(url)
     rutas_hallazgos = check_exposed_paths(url)
     cookie_hallazgos = check_cookie_security(response)
@@ -953,6 +956,7 @@ def main():
         tls_hallazgos, tech_hallazgos, cve_hallazgos, dominio_hallazgos,
     )
 
+    os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)  # crea la carpeta de salida si no existe
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
 

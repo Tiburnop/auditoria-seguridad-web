@@ -11,6 +11,7 @@ Requisitos (solo la primera vez):
 """
 
 import argparse
+import os
 
 from playwright.sync_api import sync_playwright
 
@@ -32,6 +33,7 @@ def main():
     parser.add_argument("--output", default="captura.png", help="Archivo de imagen de salida")
     args = parser.parse_args()
     try:
+        os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)  # crea la carpeta de salida si no existe
         capturar(args.url, args.output)
     except Exception as e:
         if "ERR_CONNECTION_REFUSED" in str(e):

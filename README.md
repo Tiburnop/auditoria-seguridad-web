@@ -53,13 +53,26 @@ La mayoría de escáneres devuelven una lista de puertos, cabeceras y códigos C
 
 ## Instalación
 
-Requisitos: Python 3.10+ y [Nmap](https://nmap.org/download) instalado y en el PATH.
+Requisitos:
+- **Python 3.10 o superior**
+- **[Nmap](https://nmap.org/download)** instalado y en el PATH. En Windows, el instalador oficial lo añade solo; para comprobarlo, ejecuta `nmap --version`. Sin Nmap la herramienta funciona igualmente, pero el informe no incluye el análisis de puertos.
+- **Docker** (opcional), solo para levantar OWASP Juice Shop como web de pruebas
 
 ```bash
 git clone https://github.com/Tiburnop/auditoria-seguridad-web.git
 cd auditoria-seguridad-web
 python -m venv venv
-source venv/bin/activate        # En Windows: venv\Scripts\activate
+```
+
+Activa el entorno virtual según tu terminal:
+
+| Terminal | Comando |
+|---|---|
+| Linux / macOS | `source venv/bin/activate` |
+| Windows (Git Bash) | `source venv/Scripts/activate` |
+| Windows (PowerShell) | `venv\Scripts\Activate.ps1` |
+
+```bash
 pip install -r requirements.txt
 ```
 
@@ -70,17 +83,28 @@ pip install -r requirements-captura.txt
 playwright install chromium
 ```
 
+## Prueba rápida (5 minutos)
+
+Para probarlo sin tocar ningún sistema ajeno, levanta una tienda vulnerable a propósito en tu propio ordenador y analízala:
+
+```bash
+docker run -d --name juice-shop -p 3000:3000 bkimminich/juice-shop   # espera ~20 s a que arranque
+python scripts/recon.py --target 127.0.0.1 --web-port 3000 --port-range 3000 --output informes/reporte.json
+python scripts/generar_informe.py --input informes/reporte.json --output informes/informe.pdf --cliente "Prueba Juice Shop"
+```
+
+Abre `informes/informe.pdf` y ya tienes tu primer informe. La carpeta `informes/` se crea sola y está excluida de git, así que tus resultados nunca se suben por accidente.
+
 ## Uso
 
 ### 1. Escanear
 
 ```bash
-# Entorno de pruebas local (OWASP Juice Shop en Docker)
-docker run -d -p 3000:3000 bkimminich/juice-shop
-python scripts/recon.py --target 127.0.0.1 --web-port 3000 --output informes/reporte.json
-
 # Objetivo público de pruebas autorizado por Nmap
 python scripts/recon.py --target scanme.nmap.org --output informes/reporte.json
+
+# Una web propia o con permiso del dueño
+python scripts/recon.py --target ejemplo.com --scheme https --output informes/reporte.json
 ```
 
 | Opción | Descripción |
