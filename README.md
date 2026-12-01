@@ -56,7 +56,7 @@ La mayoría de escáneres devuelven una lista de puertos, cabeceras y códigos C
 Requisitos: Python 3.10+ y [Nmap](https://nmap.org/download) instalado y en el PATH.
 
 ```bash
-git clone https://github.com/TU_USUARIO/auditoria-seguridad-web.git
+git clone https://github.com/Tiburnop/auditoria-seguridad-web.git
 cd auditoria-seguridad-web
 python -m venv venv
 source venv/bin/activate        # En Windows: venv\Scripts\activate
