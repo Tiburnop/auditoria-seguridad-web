@@ -31,7 +31,14 @@ def main():
     parser.add_argument("--url", required=True, help="URL completa a capturar, ej. http://127.0.0.1:3000")
     parser.add_argument("--output", default="captura.png", help="Archivo de imagen de salida")
     args = parser.parse_args()
-    capturar(args.url, args.output)
+    try:
+        capturar(args.url, args.output)
+    except Exception as e:
+        if "ERR_CONNECTION_REFUSED" in str(e):
+            print(f"[!] No hay ninguna web respondiendo en {args.url}. ¿Está arrancado el contenedor (docker ps)?")
+        else:
+            print(f"[!] No se pudo hacer la captura: {e}")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

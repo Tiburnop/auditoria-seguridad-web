@@ -1,0 +1,18 @@
+# Entorno virtual y caché de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Secretos (claves de API, etc.)
+.env
+
+# Resultados de cada ejecución: no se suben (los ejemplos públicos van en ejemplos/)
+informes/
+reporte.json
+*.json.bak
+
+# Sistema
+.DS_Store
+Thumbs.db
+.vscode/

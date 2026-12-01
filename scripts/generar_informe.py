@@ -1,6 +1,6 @@
 """
 generar_informe.py — Genera un informe PDF legible a partir del reporte.json
-producido por recon.py. Incluye puntuacion global, grafico de severidades y,
+producido por recon.py. Incluye puntuación global, gráfico de severidades y,
 opcionalmente, una captura de pantalla del sitio (ver capturar_pantalla.py).
 
 Uso:
@@ -57,7 +57,7 @@ def construir_estilos():
     styles.add(ParagraphStyle(name="TituloHallazgo", fontSize=13, leading=16, spaceBefore=4, spaceAfter=4, textColor=colors.HexColor("#1A1A2E")))
     styles.add(ParagraphStyle(name="Etiqueta", fontSize=9, leading=12, textColor=colors.HexColor("#888888"), spaceBefore=6))
     styles.add(ParagraphStyle(name="Cuerpo", fontSize=10, leading=14))
-    styles.add(ParagraphStyle(name="Ejemplo", fontSize=10, leading=14, backColor=colors.HexColor("#F5F0FF"), borderPadding=6, textColor=colors.HexColor("#3D2C6E")))
+    styles.add(ParagraphStyle(name="Ejemplo", fontSize=10, leading=14, backColor=colors.HexColor("#F5F0FF"), borderPadding=6, spaceBefore=10, spaceAfter=4, textColor=colors.HexColor("#3D2C6E")))
     styles.add(ParagraphStyle(name="NotaGigante", fontSize=54, leading=58, alignment=1))
     return styles
 

@@ -1,0 +1,223 @@
+{
+  "target": "scanme.nmap.org",
+  "generated_at": "2026-12-01T10:30:10.817132+00:00",
+  "resumen_hallazgos": {
+    "critica": 3,
+    "alta": 4,
+    "media": 5,
+    "baja": 3,
+    "info": 4
+  },
+  "puntuacion": 0,
+  "nota": "F",
+  "hallazgos": [
+    {
+      "titulo": "Vulnerabilidad conocida: CVE-2017-3167 (CVSS 9.8) afecta a Apache 2.4.7",
+      "severidad": "critica",
+      "categoria": "vulnerabilidad",
+      "que_hay": "Según el NVD, CVE-2017-3167 afecta a la versión detectada (Apache 2.4.7).",
+      "que_significa": "In Apache httpd 2.2.x before 2.2.33 and 2.4.x before 2.4.26, use of the ap_get_basic_auth_pw() by third-party modules outside of the authentication phase may lead to authentication requirements being bypassed.",
+      "riesgo": "Si la versión detectada es realmente la que está en producción, un atacante podría explotar este fallo usando herramientas o exploits ya publicados en internet.",
+      "ejemplo_sencillo": "Es como enterarte de que hay una llave maestra publicada en internet que abre exactamente el modelo de cerradura que tienes puesto en la puerta.",
+      "recomendacion": "Actualiza Apache a la última versión estable y revisa la ficha de CVE-2017-3167 en nvd.nist.gov. Coincidencia por identificador CPE y versión en el NVD."
+    },
+    {
+      "titulo": "Vulnerabilidad conocida: CVE-2017-7679 (CVSS 9.8) afecta a Apache 2.4.7",
+      "severidad": "critica",
+      "categoria": "vulnerabilidad",
+      "que_hay": "Según el NVD, CVE-2017-7679 afecta a la versión detectada (Apache 2.4.7).",
+      "que_significa": "In Apache httpd 2.2.x before 2.2.33 and 2.4.x before 2.4.26, mod_mime can read one byte past the end of a buffer when sending a malicious Content-Type response header.",
+      "riesgo": "Si la versión detectada es realmente la que está en producción, un atacante podría explotar este fallo usando herramientas o exploits ya publicados en internet.",
+      "ejemplo_sencillo": "Es como enterarte de que hay una llave maestra publicada en internet que abre exactamente el modelo de cerradura que tienes puesto en la puerta.",
+      "recomendacion": "Actualiza Apache a la última versión estable y revisa la ficha de CVE-2017-7679 en nvd.nist.gov. Coincidencia por identificador CPE y versión en el NVD."
+    },
+    {
+      "titulo": "Vulnerabilidad conocida: CVE-2018-1312 (CVSS 9.8) afecta a Apache 2.4.7",
+      "severidad": "critica",
+      "categoria": "vulnerabilidad",
+      "que_hay": "Según el NVD, CVE-2018-1312 afecta a la versión detectada (Apache 2.4.7).",
+      "que_significa": "In Apache httpd 2.2.0 to 2.4.29, when generating an HTTP Digest authentication challenge, the nonce sent to prevent reply attacks was not correctly generated using a pseudo-random seed. In a cluster of servers using a common Digest authentication configuration, HTTP requests could be replayed across servers by an attacker without detection.",
+      "riesgo": "Si la versión detectada es realmente la que está en producción, un atacante podría explotar este fallo usando herramientas o exploits ya publicados en internet.",
+      "ejemplo_sencillo": "Es como enterarte de que hay una llave maestra publicada en internet que abre exactamente el modelo de cerradura que tienes puesto en la puerta.",
+      "recomendacion": "Actualiza Apache a la última versión estable y revisa la ficha de CVE-2018-1312 en nvd.nist.gov. Coincidencia por identificador CPE y versión en el NVD."
+    },
+    {
+      "titulo": "Cabecera Content-Security-Policy ausente",
+      "severidad": "alta",
+      "categoria": "web",
+      "que_hay": "El servidor no envía la cabecera Content-Security-Policy en sus respuestas.",
+      "que_significa": "Le dice al navegador qué recursos (scripts, imágenes, estilos) tiene permitido cargar la página.",
+      "riesgo": "Sin ella, si un atacante consigue inyectar código (por ejemplo vía un formulario mal validado), el navegador lo ejecutará sin restricciones. Esto se conoce como Cross-Site Scripting (XSS) y puede usarse para robar sesiones de usuarios.",
+      "ejemplo_sencillo": "Imagina un patio de recreo donde cualquiera puede repartir chuches a los niños sin que el profesor lo compruebe: un desconocido podría dar 'chuches trampa' y los niños las cogerían sin darse cuenta de que son peligrosas.",
+      "recomendacion": "Configura una política CSP restrictiva que solo permita cargar recursos desde tu propio dominio."
+    },
+    {
+      "titulo": "El sitio no ofrece HTTPS",
+      "severidad": "alta",
+      "categoria": "tls",
+      "que_hay": "No se ha podido establecer una conexión TLS en el puerto 443.",
+      "que_significa": "El sitio parece funcionar únicamente sobre HTTP sin cifrar, sin alternativa segura en HTTPS.",
+      "riesgo": "Todos los datos (incluidos formularios de login si los hay) viajan sin cifrar y pueden ser leídos o modificados por cualquiera en el camino.",
+      "ejemplo_sencillo": "Es como mandar todas tus cartas sin sobre, siempre: cualquiera que las toque de camino puede leerlas o cambiarlas.",
+      "recomendacion": "Configura un certificado TLS (por ejemplo gratuito con Let's Encrypt) y fuerza HTTPS en todo el sitio."
+    },
+    {
+      "titulo": "Registro SPF ausente en el dominio",
+      "severidad": "alta",
+      "categoria": "email",
+      "que_hay": "El dominio scanme.nmap.org no tiene ningún registro TXT que empiece por 'v=spf1'.",
+      "que_significa": "SPF (Sender Policy Framework) dice a otros servidores de correo qué máquinas tienen permiso para enviar emails en nombre de tu dominio.",
+      "riesgo": "Sin SPF, cualquiera puede enviar correos fingiendo ser tu empresa (phishing/suplantación), y esos correos falsos tienen más probabilidad de parecer legítimos.",
+      "ejemplo_sencillo": "Es como si cualquiera pudiera firmar cartas con el membrete de tu empresa sin que nadie compruebe si de verdad trabaja allí.",
+      "recomendacion": "Añade un registro TXT tipo 'v=spf1 include:_tuproveedor.com -all' en el DNS del dominio."
+    },
+    {
+      "titulo": "Registro DMARC ausente en el dominio",
+      "severidad": "alta",
+      "categoria": "email",
+      "que_hay": "No existe un registro TXT en _dmarc.scanme.nmap.org.",
+      "que_significa": "DMARC le dice a los servidores de correo receptores qué hacer con los emails que fallan las comprobaciones SPF/DKIM (rechazarlos, ponerlos en spam, o nada).",
+      "riesgo": "Sin DMARC, aunque tengas SPF, los correos falsos que no lo cumplan podrían igualmente llegar a la bandeja de entrada de las víctimas.",
+      "ejemplo_sencillo": "Es como tener una lista de invitados a la fiesta pero no decirle nada al portero sobre qué hacer con quien no está en la lista.",
+      "recomendacion": "Añade un registro TXT en _dmarc.tudominio.com, por ejemplo: 'v=DMARC1; p=quarantine; rua=mailto:reportes@tudominio.com'."
+    },
+    {
+      "titulo": "Puerto 22 (SSH) abierto",
+      "severidad": "media",
+      "categoria": "red",
+      "que_hay": "El puerto 22/tcp está abierto y respondiendo como SSH.",
+      "que_significa": "Acceso remoto por terminal, cifrado. Si está abierto a internet, es un objetivo habitual de ataques de fuerza bruta.",
+      "riesgo": "Cualquier servicio expuesto es una posible puerta de entrada. Cuanto más crítico el servicio, mayor el impacto si se compromete.",
+      "ejemplo_sencillo": "Es como tener una puerta con una cerradura muy buena, pero visible desde la calle: alguien podría quedarse toda la noche probando llaves a ver si alguna encaja.",
+      "recomendacion": "Si este servicio no necesita ser público, ciérralo o restríngelo por firewall solo a las IPs necesarias."
+    },
+    {
+      "titulo": "Puerto 80 (HTTP) abierto",
+      "severidad": "media",
+      "categoria": "red",
+      "que_hay": "El puerto 80/tcp está abierto y respondiendo como HTTP.",
+      "que_significa": "Tráfico web sin cifrar. Los datos viajan en texto plano y pueden ser interceptados.",
+      "riesgo": "Cualquier servicio expuesto es una posible puerta de entrada. Cuanto más crítico el servicio, mayor el impacto si se compromete.",
+      "ejemplo_sencillo": "Es como mandar una postal sin sobre: cualquiera que la toque por el camino puede leer lo que pone.",
+      "recomendacion": "Si este servicio no necesita ser público, ciérralo o restríngelo por firewall solo a las IPs necesarias."
+    },
+    {
+      "titulo": "Cabecera Strict-Transport-Security ausente",
+      "severidad": "media",
+      "categoria": "web",
+      "que_hay": "El servidor no envía la cabecera Strict-Transport-Security en sus respuestas.",
+      "que_significa": "Obliga al navegador a usar siempre HTTPS con este sitio, incluso si el usuario escribe la dirección en http://.",
+      "riesgo": "Sin ella, un atacante en la misma red (ej. un wifi público) podría forzar una conexión sin cifrar e interceptar los datos (ataque de downgrade).",
+      "ejemplo_sencillo": "Es como enviar una carta importante sin cerrar el sobre: cualquiera que la vea de camino al buzón puede leerla o incluso cambiar lo que pone antes de que llegue.",
+      "recomendacion": "Añade la cabecera HSTS con una duración de al menos 6 meses una vez confirmes que todo tu sitio funciona correctamente en HTTPS."
+    },
+    {
+      "titulo": "Cabecera X-Frame-Options ausente",
+      "severidad": "media",
+      "categoria": "web",
+      "que_hay": "El servidor no envía la cabecera X-Frame-Options en sus respuestas.",
+      "que_significa": "Controla si tu web puede mostrarse dentro de un iframe en otra página.",
+      "riesgo": "Sin ella, un atacante podría incrustar tu web dentro de una página falsa y engañar a los usuarios para que hagan clic en botones sin darse cuenta (ataque de clickjacking).",
+      "ejemplo_sencillo": "Es como poner un cristal con dibujos falsos delante de una ventana: crees que estás apretando un botón, pero en realidad estás tocando otra cosa escondida detrás.",
+      "recomendacion": "Añade X-Frame-Options: SAMEORIGIN salvo que necesites explícitamente permitir iframes externos."
+    },
+    {
+      "titulo": "No se ha encontrado registro DKIM (con selectores comunes)",
+      "severidad": "media",
+      "categoria": "email",
+      "que_hay": "No se ha encontrado un registro DKIM probando los selectores más habituales (default, google, selector1, selector2, mail, dkim, k1).",
+      "que_significa": "DKIM añade una firma digital a los correos salientes para demostrar que no han sido modificados y que salieron de un servidor autorizado.",
+      "riesgo": "Sin DKIM, es más difícil demostrar que un correo es auténtico, aunque SPF/DMARC ayuden por otro lado.",
+      "ejemplo_sencillo": "Es como enviar una carta importante sin firma ni sello: probablemente sea tuya, pero no hay forma fácil de comprobarlo.",
+      "recomendacion": "Configura DKIM en tu proveedor de correo (Google Workspace, Microsoft 365, etc.) y publica su registro TXT correspondiente. Nota: puede que SÍ tengas DKIM con un selector distinto a los probados aquí, comprueba con tu proveedor cuál usa."
+    },
+    {
+      "titulo": "Cabecera X-Content-Type-Options ausente",
+      "severidad": "baja",
+      "categoria": "web",
+      "que_hay": "El servidor no envía la cabecera X-Content-Type-Options en sus respuestas.",
+      "que_significa": "Evita que el navegador intente adivinar el tipo de un archivo distinto al declarado por el servidor.",
+      "riesgo": "Sin ella, un archivo subido como imagen podría ser interpretado como script por el navegador en ciertos escenarios, abriendo la puerta a ataques XSS.",
+      "ejemplo_sencillo": "Es como si en clase un cuaderno etiquetado 'dibujo' se leyera de repente como si fueran instrucciones: el profesor (el navegador) se confunde sobre qué es cada cosa.",
+      "recomendacion": "Añade X-Content-Type-Options: nosniff, es una cabecera sencilla y sin efectos secundarios."
+    },
+    {
+      "titulo": "Cabecera Referrer-Policy ausente",
+      "severidad": "baja",
+      "categoria": "web",
+      "que_hay": "El servidor no envía la cabecera Referrer-Policy en sus respuestas.",
+      "que_significa": "Controla cuánta información de la URL de origen se envía cuando un usuario hace clic en un enlace hacia otro sitio.",
+      "riesgo": "Sin restricción, URLs con datos sensibles (tokens, IDs de sesión en la propia URL) podrían filtrarse a sitios externos a través de la cabecera Referer.",
+      "ejemplo_sencillo": "Es como si cada vez que vas a casa de un amigo le contaras también de dónde vienes exactamente y tu dirección completa, aunque no hiciera falta para nada.",
+      "recomendacion": "Añade Referrer-Policy: strict-origin-when-cross-origin como valor razonable por defecto."
+    },
+    {
+      "titulo": "Cabecera Permissions-Policy ausente",
+      "severidad": "baja",
+      "categoria": "web",
+      "que_hay": "El servidor no envía la cabecera Permissions-Policy en sus respuestas.",
+      "que_significa": "Controla qué funciones del navegador (cámara, micrófono, geolocalización...) puede usar la página y sus iframes.",
+      "riesgo": "Sin ella, contenido de terceros incrustado en tu página podría intentar acceder a cámara/micrófono/ubicación del usuario sin que lo esperes.",
+      "ejemplo_sencillo": "Es como dejar que cualquier visita en tu casa pueda encender la cámara o el micrófono de tu habitación sin preguntar antes.",
+      "recomendacion": "Define explícitamente qué funciones necesitas realmente y desactiva el resto."
+    },
+    {
+      "titulo": "Tecnologías detectadas",
+      "severidad": "info",
+      "categoria": "fingerprint",
+      "que_hay": "Se ha identificado el siguiente stack tecnológico: Apache 2.4.7.",
+      "que_significa": "Saber qué tecnología y versión usa una web permite después buscar vulnerabilidades conocidas específicas de esa versión.",
+      "riesgo": "Cuanta más información tenga un atacante sobre tu stack exacto, más fácil le resulta buscar exploits específicos en vez de probar a ciegas.",
+      "ejemplo_sencillo": "Es como llevar puesta una camiseta que dice la marca y el modelo exacto de la cerradura de tu casa: no es peligroso por sí solo, pero le ahorra trabajo a quien quiera intentar abrirla.",
+      "recomendacion": "Considera ocultar cabeceras que revelen la versión exacta (Server, X-Powered-By) y mantén todo el stack actualizado a la última versión estable."
+    },
+    {
+      "titulo": "Información de registro del dominio",
+      "severidad": "info",
+      "categoria": "dominio",
+      "que_hay": "Registrador: DYNADOT LLC. Fecha de caducidad: 2032-01-18 05:00:00.",
+      "que_significa": "Datos públicos básicos sobre quién gestiona el registro del dominio y cuándo vence.",
+      "riesgo": "Sin riesgo directo; es información de referencia útil para el cliente.",
+      "ejemplo_sencillo": "Es como comprobar en qué notaría está registrada la escritura de una casa y hasta cuándo es válida.",
+      "recomendacion": "Ninguna acción necesaria salvo que la fecha de caducidad esté próxima (ver hallazgo anterior si aplica)."
+    },
+    {
+      "titulo": "No se han encontrado subdominios adicionales (lista básica)",
+      "severidad": "info",
+      "categoria": "dominio",
+      "que_hay": "Ninguno de los subdominios comunes probados ha respondido.",
+      "que_significa": "Esto no descarta que existan otros subdominios con nombres menos habituales.",
+      "riesgo": "Sin hallazgo de riesgo en esta comprobación básica.",
+      "ejemplo_sencillo": "Es como llamar a las puertas más obvias de un edificio y que ninguna responda: puede que haya más puertas, pero estas no están.",
+      "recomendacion": "Para una búsqueda más exhaustiva, se puede ampliar la lista de subdominios probados o usar herramientas especializadas."
+    },
+    {
+      "titulo": "Comprobación de filtraciones de datos no realizada",
+      "severidad": "info",
+      "categoria": "filtraciones",
+      "que_hay": "No se ha proporcionado una clave de API de Have I Been Pwned (--hibp-key).",
+      "que_significa": "HIBP solo permite buscar filtraciones por dominio si el propio dueño del dominio lo ha verificado antes en su panel de HIBP; no es una comprobación abierta a terceros.",
+      "riesgo": "Sin esta comprobación, no se sabe si hay credenciales del dominio filtradas en brechas de seguridad conocidas.",
+      "ejemplo_sencillo": "Es como querer comprobar si han robado las llaves de la casa de un vecino sin que el vecino te deje entrar a revisar su cerrojo.",
+      "recomendacion": "Si el cliente quiere esta comprobación, debe verificar la propiedad de scanme.nmap.org en https://haveibeenpwned.com/DomainSearch y compartir contigo una clave de API con acceso a ese dominio verificado."
+    }
+  ],
+  "detalle_tecnico": {
+    "nmap": {
+      "raw_output": "Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-01 11:29 +0100\nNmap scan report for scanme.nmap.org (45.33.32.156)\nHost is up (0.19s latency).\nOther addresses for scanme.nmap.org (not scanned): 2600:3c01::f03c:91ff:fe18:bb2f\nNot shown: 997 closed tcp ports (reset)\nPORT    STATE    SERVICE VERSION\n22/tcp  open     ssh     OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13 (Ubuntu Linux; protocol 2.0)\n80/tcp  open     http    Apache httpd 2.4.7 ((Ubuntu))\n161/tcp filtered snmp\nService Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel\n\nService detection performed. Please report any incorrect results at https://nmap.org/submit/ .\nNmap done: 1 IP address (1 host up) scanned in 13.45 seconds\n",
+      "errors": "Warning: Hostname scanme.nmap.org resolves to 2 IPs. Using 45.33.32.156.\n"
+    },
+    "security_headers": {
+      "status_code": 200,
+      "server": "Apache/2.4.7 (Ubuntu)",
+      "headers_checked": {
+        "Content-Security-Policy": "AUSENTE",
+        "Strict-Transport-Security": "AUSENTE",
+        "X-Frame-Options": "AUSENTE",
+        "X-Content-Type-Options": "AUSENTE",
+        "Referrer-Policy": "AUSENTE",
+        "Permissions-Policy": "AUSENTE"
+      }
+    }
+  }
+}

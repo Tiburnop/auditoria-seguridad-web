@@ -1,0 +1,103 @@
+{
+  "target": "127.0.0.1",
+  "generated_at": "2026-12-01T10:34:38.548029+00:00",
+  "resumen_hallazgos": {
+    "critica": 0,
+    "alta": 2,
+    "media": 1,
+    "baja": 2,
+    "info": 2
+  },
+  "puntuacion": 67,
+  "nota": "C",
+  "hallazgos": [
+    {
+      "titulo": "Cabecera Content-Security-Policy ausente",
+      "severidad": "alta",
+      "categoria": "web",
+      "que_hay": "El servidor no envía la cabecera Content-Security-Policy en sus respuestas.",
+      "que_significa": "Le dice al navegador qué recursos (scripts, imágenes, estilos) tiene permitido cargar la página.",
+      "riesgo": "Sin ella, si un atacante consigue inyectar código (por ejemplo vía un formulario mal validado), el navegador lo ejecutará sin restricciones. Esto se conoce como Cross-Site Scripting (XSS) y puede usarse para robar sesiones de usuarios.",
+      "ejemplo_sencillo": "Imagina un patio de recreo donde cualquiera puede repartir chuches a los niños sin que el profesor lo compruebe: un desconocido podría dar 'chuches trampa' y los niños las cogerían sin darse cuenta de que son peligrosas.",
+      "recomendacion": "Configura una política CSP restrictiva que solo permita cargar recursos desde tu propio dominio."
+    },
+    {
+      "titulo": "El sitio no ofrece HTTPS",
+      "severidad": "alta",
+      "categoria": "tls",
+      "que_hay": "No se ha podido establecer una conexión TLS en el puerto 443.",
+      "que_significa": "El sitio parece funcionar únicamente sobre HTTP sin cifrar, sin alternativa segura en HTTPS.",
+      "riesgo": "Todos los datos (incluidos formularios de login si los hay) viajan sin cifrar y pueden ser leídos o modificados por cualquiera en el camino.",
+      "ejemplo_sencillo": "Es como mandar todas tus cartas sin sobre, siempre: cualquiera que las toque de camino puede leerlas o cambiarlas.",
+      "recomendacion": "Configura un certificado TLS (por ejemplo gratuito con Let's Encrypt) y fuerza HTTPS en todo el sitio."
+    },
+    {
+      "titulo": "Cabecera Strict-Transport-Security ausente",
+      "severidad": "media",
+      "categoria": "web",
+      "que_hay": "El servidor no envía la cabecera Strict-Transport-Security en sus respuestas.",
+      "que_significa": "Obliga al navegador a usar siempre HTTPS con este sitio, incluso si el usuario escribe la dirección en http://.",
+      "riesgo": "Sin ella, un atacante en la misma red (ej. un wifi público) podría forzar una conexión sin cifrar e interceptar los datos (ataque de downgrade).",
+      "ejemplo_sencillo": "Es como enviar una carta importante sin cerrar el sobre: cualquiera que la vea de camino al buzón puede leerla o incluso cambiar lo que pone antes de que llegue.",
+      "recomendacion": "Añade la cabecera HSTS con una duración de al menos 6 meses una vez confirmes que todo tu sitio funciona correctamente en HTTPS."
+    },
+    {
+      "titulo": "Cabecera Referrer-Policy ausente",
+      "severidad": "baja",
+      "categoria": "web",
+      "que_hay": "El servidor no envía la cabecera Referrer-Policy en sus respuestas.",
+      "que_significa": "Controla cuánta información de la URL de origen se envía cuando un usuario hace clic en un enlace hacia otro sitio.",
+      "riesgo": "Sin restricción, URLs con datos sensibles (tokens, IDs de sesión en la propia URL) podrían filtrarse a sitios externos a través de la cabecera Referer.",
+      "ejemplo_sencillo": "Es como si cada vez que vas a casa de un amigo le contaras también de dónde vienes exactamente y tu dirección completa, aunque no hiciera falta para nada.",
+      "recomendacion": "Añade Referrer-Policy: strict-origin-when-cross-origin como valor razonable por defecto."
+    },
+    {
+      "titulo": "Cabecera Permissions-Policy ausente",
+      "severidad": "baja",
+      "categoria": "web",
+      "que_hay": "El servidor no envía la cabecera Permissions-Policy en sus respuestas.",
+      "que_significa": "Controla qué funciones del navegador (cámara, micrófono, geolocalización...) puede usar la página y sus iframes.",
+      "riesgo": "Sin ella, contenido de terceros incrustado en tu página podría intentar acceder a cámara/micrófono/ubicación del usuario sin que lo esperes.",
+      "ejemplo_sencillo": "Es como dejar que cualquier visita en tu casa pueda encender la cámara o el micrófono de tu habitación sin preguntar antes.",
+      "recomendacion": "Define explícitamente qué funciones necesitas realmente y desactiva el resto."
+    },
+    {
+      "titulo": "Puerto 3000 (ppp?) abierto",
+      "severidad": "info",
+      "categoria": "red",
+      "que_hay": "El puerto 3000/tcp está abierto y respondiendo como ppp?.",
+      "que_significa": "Servicio no catalogado todavía en esta herramienta.",
+      "riesgo": "Cualquier servicio expuesto es una posible puerta de entrada. Cuanto más crítico el servicio, mayor el impacto si se compromete.",
+      "ejemplo_sencillo": "Es un servicio nuevo para esta herramienta: como un juguete que nadie ha etiquetado todavía si es seguro o no.",
+      "recomendacion": "Si este servicio no necesita ser público, ciérralo o restríngelo por firewall solo a las IPs necesarias."
+    },
+    {
+      "titulo": "No se ha podido identificar la tecnología del sitio",
+      "severidad": "info",
+      "categoria": "fingerprint",
+      "que_hay": "Ni las cabeceras (Server, X-Powered-By) ni el contenido HTML han revelado pistas claras sobre el stack tecnológico usado.",
+      "que_significa": "Esto puede deberse a que el servidor oculta deliberadamente esta información (buena práctica), o a que esta herramienta aún no reconoce las pistas concretas de esta tecnología.",
+      "riesgo": "Sin riesgo asociado: de hecho, ocultar esta información dificulta el trabajo de un atacante que buscará vulnerabilidades específicas de una versión conocida.",
+      "ejemplo_sencillo": "Es como no llevar ninguna etiqueta visible con la marca de tu cerradura: a un ladrón le cuesta más saber qué llave maestra probar.",
+      "recomendacion": "Ninguna acción necesaria por este punto. Si en el futuro se añaden más técnicas de detección, se podrá profundizar más aquí."
+    }
+  ],
+  "detalle_tecnico": {
+    "nmap": {
+      "raw_output": "Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-01 11:34 +0100\nNmap scan report for localhost (127.0.0.1)\nHost is up (0.0010s latency).\n\nPORT     STATE SERVICE VERSION\n3000/tcp open  ppp?\n\nService detection performed. Please report any incorrect results at https://nmap.org/submit/ .\nNmap done: 1 IP address (1 host up) scanned in 11.30 seconds\n",
+      "errors": ""
+    },
+    "security_headers": {
+      "status_code": 200,
+      "server": "desconocido",
+      "headers_checked": {
+        "Content-Security-Policy": "AUSENTE",
+        "Strict-Transport-Security": "AUSENTE",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "AUSENTE",
+        "Permissions-Policy": "AUSENTE"
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Solo necesario para capturar_pantalla.py (captura de la web en el informe)
+playwright>=1.40

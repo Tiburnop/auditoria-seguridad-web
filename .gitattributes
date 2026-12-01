@@ -1,0 +1,11 @@
+# Normaliza los saltos de línea de los archivos de texto
+* text=auto
+
+# Archivos binarios: git no debe tocarlos nunca
+*.pdf binary
+*.png binary
+*.jpg binary
+
+# Archivos que se ejecutan en Linux/Docker: siempre con saltos de línea LF
+Dockerfile text eol=lf
+*.sh text eol=lf

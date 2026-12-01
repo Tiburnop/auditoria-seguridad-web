@@ -1,0 +1,6 @@
+venv/
+.git/
+informes/
+ejemplos/
+docs/
+__pycache__/
