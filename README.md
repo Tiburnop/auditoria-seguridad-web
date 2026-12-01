@@ -162,6 +162,6 @@ docs/img/                  # Imágenes del README
 ## Autor
 
 **Rafael Galvañ Pomares**: desarrollador de aplicaciones multiplataforma con especialización en ciberseguridad.
-[LinkedIn](https://www.linkedin.com/in/rafael-galvañ-2876a3346)
+[LinkedIn](https://www.linkedin.com/in/rafael-galva%C3%B1-pomares-2876a3346/)
 
 Licencia [MIT](LICENSE).
